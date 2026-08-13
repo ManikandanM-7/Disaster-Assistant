@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card about-card animate-on-scroll max-w-800 mx-auto mt-2 mb-3">
+    <h1 class="text-center gradient-text">About DisasterGuard AI</h1>
+    <p class="subtitle text-center text-muted mb-3">AGI1401 — Artificial Intelligence and Advanced Programming</p>
+    
+    <div class="about-grid">
+        <div class="about-info p-2 bg-surface border-radius-sm">
+            <h3 class="mb-1 text-accent">Academic Info</h3>
+            <p class="mb-05"><strong>Department:</strong> Artificial Intelligence and Data Science</p>
+            <p class="mb-05"><strong>Course:</strong> AGI1401 — AI and Advanced Programming</p>
+            <p class="mb-05"><strong>Year/Sem:</strong> IV/VII, Batch: 2023-2027</p>
+            <p><strong>Academic Year:</strong> 2026-2027 (Odd Sem)</p>
+        </div>
+
+        <div class="active-learning p-2 bg-surface border-radius-sm">
+            <h3 class="mb-1 text-success">Active Learning Coverage</h3>
+            <ul class="custom-list pl-1">
+                <li class="mb-05"><strong>AL1:</strong> Generative AI Integration (20 marks)</li>
+                <li><strong>AL2:</strong> AI System Deployment (20 marks)</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="tech-stack mt-3">
+        <h2 class="border-bottom pb-1 mb-2">Technology Stack</h2>
+        <div class="tech-tags">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Flask</span>
+            <span class="tech-tag">scikit-learn</span>
+            <span class="tech-tag">Google Gemini AI</span>
+            <span class="tech-tag">Pandas</span>
+            <span class="tech-tag">Matplotlib</span>
+            <span class="tech-tag">Seaborn</span>
+        </div>
+    </div>
+
+    <div class="features mt-3">
+        <h2 class="border-bottom pb-1 mb-2">Key Features</h2>
+        <ul class="custom-list feature-list">
+            <li><strong>Smart emergency classification:</strong> Uses ML to predict disaster types with confidence scores based on text descriptions.</li>
+            <li><strong>Context-aware safety guidelines:</strong> Leverages Gemini AI to generate specific immediate actions, do's and don'ts.</li>
+            <li><strong>Interactive data analytics dashboard:</strong> Visualizes historical disaster data to find trends and insights.</li>
+            <li><strong>Responsive, accessible UI:</strong> Modern dark-mode interface that works across devices.</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="page-title animate-on-scroll">Disaster Analytics Dashboard</h1>
+
+<div class="stats-grid mt-2 animate-on-scroll delay-1">
+    <div class="card stat-card text-center">
+        <div class="stat-title text-muted">Total Disasters</div>
+        <div class="stat-value text-accent">{{ stats.total_disasters if stats else 0 }}</div>
+    </div>
+    <div class="card stat-card text-center">
+        <div class="stat-title text-muted">Average Severity</div>
+        <div class="stat-value text-warning">{{ "%.1f"|format(stats.avg_severity) if stats else '0.0' }}</div>
+    </div>
+    <div class="card stat-card text-center">
+        <div class="stat-title text-muted">Total Casualties</div>
+        <div class="stat-value text-danger">{{ "{:,}".format(stats.total_casualties) if stats else 0 }}</div>
+    </div>
+    <div class="card stat-card text-center">
+        <div class="stat-title text-muted">Avg Response Time</div>
+        <div class="stat-value text-info">{{ "%.1f"|format(stats.avg_response_time) if stats else '0.0' }} <span style="font-size: 1rem;">hrs</span></div>
+    </div>
+</div>
+
+{% if cleaning_summary %}
+<div class="card mt-2 animate-on-scroll delay-2">
+    <h2 class="mb-1">Data Cleaning Summary</h2>
+    <div class="data-cleaning-info">
+        <p>Records missing before: <strong>{{ cleaning_summary.missing_before }}</strong></p>
+        <p>Records missing after: <strong>{{ cleaning_summary.missing_after }}</strong></p>
+        <p class="mt-1">Columns cleaned: <span class="text-muted">{{ cleaning_summary.columns_cleaned | join(', ') }}</span></p>
+    </div>
+</div>
+{% endif %}
+
+<div class="charts-grid mt-2 animate-on-scroll delay-3">
+    {% if charts %}
+        {% for chart in charts %}
+        <div class="card chart-card">
+            <img data-src="{{ url_for('static', filename='charts/' ~ chart) }}" alt="Analytics Chart" class="lazy-load chart-img">
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="card chart-card">
+            <p class="text-muted text-center p-2">No charts available.</p>
+        </div>
+    {% endif %}
+</div>
+
+<div class="card mt-2 mb-3 animate-on-scroll delay-4 table-container">
+    <h2 class="mb-2">Disaster Type Breakdown</h2>
+    <div class="table-responsive">
+        <table class="styled-table w-100">
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Count</th>
+                    <th>Avg Severity</th>
+                    <th>Avg Casualties</th>
+                    <th>Avg Response Time (hrs)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if stats and stats.type_details %}
+                    {% for detail in stats.type_details %}
+                    <tr>
+                        <td><strong>{{ detail.type }}</strong></td>
+                        <td>{{ detail.count }}</td>
+                        <td>
+                            <span class="badge severity-{{ detail.avg_severity|round|int }}">{{ "%.1f"|format(detail.avg_severity) }}</span>
+                        </td>
+                        <td>{{ "{:,.0f}".format(detail.avg_casualties) }}</td>
+                        <td>{{ "%.1f"|format(detail.avg_response_time) }}</td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">No data available</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

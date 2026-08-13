@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero animate-on-scroll">
+    <h1 class="hero-title gradient-text">Intelligent Disaster Information Assistant</h1>
+    <p class="hero-subtitle">AI-powered emergency classification and safety recommendations</p>
+</section>
+
+<section class="form-section animate-on-scroll delay-1">
+    <div class="card form-card">
+        <form action="/classify" method="POST" id="analyze-form">
+            <div class="form-group">
+                <label for="disaster-description">Describe Emergency</label>
+                <textarea id="disaster-description" name="description" placeholder="Describe the emergency situation in detail..." required minlength="20" rows="6"></textarea>
+                <div class="char-counter"><span id="char-count">0</span> / 20 min chars</div>
+            </div>
+
+            <div class="example-chips mt-1">
+                <span class="chip" data-text="A 6.5 magnitude earthquake struck coastal region causing building collapses and fires">Earthquake Example</span>
+                <span class="chip" data-text="Severe flooding due to heavy monsoon rains has submerged residential areas">Flood Example</span>
+                <span class="chip" data-text="Wildfire spreading rapidly through forest area threatening nearby settlements">Wildfire Example</span>
+                <span class="chip" data-text="Category 4 cyclone approaching eastern coastline with 200km/h winds">Cyclone Example</span>
+            </div>
+
+            <div class="form-group mt-2">
+                <label for="location">Location (Optional)</label>
+                <input type="text" id="location" name="location" class="form-control" placeholder="E.g., Coastal Region, City Center">
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-2" id="submit-btn">
+                <span class="btn-text">Analyze Emergency</span>
+                <span class="spinner hidden"></span>
+            </button>
+        </form>
+    </div>
+</section>
+
+<section class="features-section mt-3 animate-on-scroll delay-2">
+    <div class="features-grid">
+        <div class="card feature-card text-center">
+            <div class="feature-icon">🔍</div>
+            <h3>Smart Classification</h3>
+            <p class="text-muted">ML-powered disaster type identification with confidence scoring</p>
+        </div>
+        <div class="card feature-card text-center">
+            <div class="feature-icon">🤖</div>
+            <h3>AI Recommendations</h3>
+            <p class="text-muted">Gemini AI generates context-aware safety guidelines and evacuation plans</p>
+        </div>
+        <div class="card feature-card text-center">
+            <div class="feature-icon">📊</div>
+            <h3>Data Analytics</h3>
+            <p class="text-muted">Comprehensive disaster data visualization and trend analysis</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

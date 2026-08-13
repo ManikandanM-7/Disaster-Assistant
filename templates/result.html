@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="result-header animate-on-scroll">
+    <a href="/" class="btn-link text-muted">← Back to Home</a>
+</div>
+
+<div class="result-grid mt-2">
+    <div class="card classification-card animate-on-scroll delay-1">
+        <h2 class="mb-2">Classification Result</h2>
+        <div class="result-highlight text-center">
+            <div class="disaster-type">
+                {% set type_emoji = {'Earthquake': '🏚️', 'Flood': '🌊', 'Wildfire': '🔥', 'Cyclone': '🌀', 'Hurricane': '🌀', 'Tsunami': '🌊'} %}
+                <span class="emoji-large">{{ type_emoji.get(result.disaster_type, '🚨') }}</span>
+                <h3 class="type-name text-accent mt-1">{{ result.disaster_type }}</h3>
+            </div>
+        </div>
+        
+        <div class="metrics mt-3">
+            <div class="metric-row">
+                <span>Confidence Score</span>
+                <span class="text-accent">{{ "%.1f"|format(result.confidence * 100) }}%</span>
+            </div>
+            <div class="progress-bar-bg mt-1">
+                <div class="progress-bar" style="width: {{ result.confidence * 100 }}%"></div>
+            </div>
+            
+            <div class="metric-row mt-2">
+                <span>Severity Level</span>
+                <span class="badge severity-{{ result.severity }}">{{ result.severity }}</span>
+            </div>
+        </div>
+
+        <div class="quote-block mt-3">
+            <p class="text-muted">"{{ description }}"</p>
+        </div>
+    </div>
+
+    <div class="card recommendations-card animate-on-scroll delay-2">
+        <h2 class="mb-2">AI Safety Recommendations</h2>
+        
+        {% if not gemini_available %}
+            <div class="alert alert-warning mb-2">
+                <p>Connect your Gemini API key for personalized AI recommendations. Showing fallback guidelines.</p>
+            </div>
+        {% endif %}
+            {% if recommendations.summary %}
+                <div class="ai-summary mb-2">
+                    <p>{{ recommendations.summary }}</p>
+                </div>
+            {% endif %}
+            
+            {% if recommendations.immediate_actions %}
+                <h3 class="section-subtitle mt-2">⚠️ Immediate Actions</h3>
+                <ul class="custom-list action-list">
+                    {% for action in recommendations.immediate_actions %}
+                        <li>{{ action }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <div class="do-dont-grid mt-3">
+                <div class="do-list">
+                    <h3 class="text-success">✅ Do's</h3>
+                    <ul class="custom-list">
+                        {% for item in recommendations.do_list %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="dont-list">
+                    <h3 class="text-danger">❌ Don'ts</h3>
+                    <ul class="custom-list">
+                        {% for item in recommendations.dont_list %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            {% if recommendations.safety_tips %}
+                <h3 class="section-subtitle mt-3">💡 Safety Tips</h3>
+                <ul class="custom-list tips-list">
+                    {% for tip in recommendations.safety_tips %}
+                        <li>{{ tip }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            {% if recommendations.emergency_contacts %}
+                <h3 class="section-subtitle mt-3">📞 Emergency Contacts</h3>
+                <ul class="custom-list contact-list">
+                    {% for contact in recommendations.emergency_contacts %}
+                        <li>{{ contact }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            {% if evacuation_plan %}
+                <div class="evacuation-plan mt-3 p-2 bg-surface border-radius-sm">
+                    <h3 class="mb-1">🏃 Evacuation Plan</h3>
+                    <div class="markdown-content">{{ evacuation_plan | safe }}</div>
+                </div>
+            {% endif %}
+            
+
+    </div>
+</div>
+
+<div class="text-center mt-3 mb-3 animate-on-scroll delay-3">
+    <a href="/" class="btn btn-primary">Analyze Another Situation</a>
+</div>
+{% endblock %}
