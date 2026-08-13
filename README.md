@@ -1,130 +1,114 @@
-# Intelligent Disaster Information Assistant (DisasterGuard AI)
+# DisasterGuard AI
 
-![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
-![Flask](https://img.shields.io/badge/flask-3.1.1-green.svg)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-1.6.1-orange.svg)
-![Gemini](https://img.shields.io/badge/Gemini-AI-purple.svg)
+> An enterprise-grade, full-stack AI application for intelligent disaster classification and safety recommendations. Built with **FastAPI** + **React** + **Google Gemini**.
 
-## Description
-Intelligent Disaster Information Assistant (DisasterGuard AI) is a Flask-based web application that leverages machine learning and Google's Gemini AI to classify emergency situations, provide actionable safety recommendations, and generate evacuation plans dynamically.
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.141-009688?style=flat&logo=fastapi)](https://fastapi.tiangolo.com)
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat&logo=react)](https://reactjs.org)
+[![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=flat&logo=vite)](https://vitejs.dev)
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat&logo=python)](https://python.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38B2AC?style=flat&logo=tailwind-css)](https://tailwindcss.com)
 
-## Features
-- **Disaster Classification:** Uses machine learning to categorize disaster descriptions and determine severity.
-- **AI-Powered Recommendations:** Integrates with Gemini AI to generate custom, context-aware safety recommendations.
-- **Dynamic Evacuation Plans:** Leverages generative AI to suggest localized evacuation strategies.
-- **Analytics Dashboard:** Provides a statistical overview and visualizations of disaster data.
-- **RESTful API:** Offers an endpoint for programmatic access to the classification and recommendation engine.
+---
 
-## Tech Stack
-- **Backend Framework:** Flask
-- **Machine Learning:** scikit-learn, pandas, numpy
-- **Generative AI:** google-generativeai
-- **Data Visualization:** matplotlib, seaborn
+## Architecture
 
-## Setup Instructions
-
-1. **Clone the repository** (or download the source code):
-   ```bash
-   git clone <repository-url>
-   cd disaster-assistant
-   ```
-
-2. **Create and activate a virtual environment:**
-   ```bash
-   python -m venv venv
-   # On Windows:
-   venv\Scripts\activate
-   # On Linux/macOS:
-   source venv/bin/activate
-   ```
-
-3. **Install the dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Set the Gemini API Key:**
-   Set the `GEMINI_API_KEY` environment variable in your terminal.
-   ```bash
-   # On Windows (Command Prompt):
-   set GEMINI_API_KEY=your_api_key_here
-   # On Windows (PowerShell):
-   $env:GEMINI_API_KEY="your_api_key_here"
-   # On Linux/macOS:
-   export GEMINI_API_KEY=your_api_key_here
-   ```
-
-5. **Run the Application:**
-   ```bash
-   python app.py
-   ```
-   The application will be available at `http://127.0.0.1:5000/`.
-
-## Usage Guide
-- **Home:** Submit descriptions of emergency situations to receive classifications and AI-generated advice.
-- **Dashboard:** View data analytics and visualizations from the underlying dataset.
-- **About:** Learn more about the project and its goals.
-
-## API Documentation
-
-### Classify Disaster
-**Endpoint:** `POST /api/classify`
-
-**Request Headers:**
-- `Content-Type: application/json`
-
-**Request Body:**
-```json
-{
-  "description": "Heavy rainfall and rising water levels near the river banks..."
-}
-```
-
-**Response (200 OK):**
-```json
-{
-  "classification": {
-    "disaster_type": "Flood",
-    "severity": "High"
-  },
-  "description": "Heavy rainfall and rising water levels near the river banks...",
-  "gemini_available": true,
-  "recommendations": {
-    "immediate_actions": [...],
-    "safety_precautions": [...]
-  }
-}
-```
-
-## Project Structure
 ```
 disaster-assistant/
+├── backend/                        # Python / FastAPI backend
+│   ├── main.py                     # FastAPI app, CORS, OpenAPI docs
+│   ├── config.py                   # Environment configuration
+│   ├── model/
+│   │   ├── classifier.py           # TF-IDF + Random Forest NLP pipeline
+│   │   ├── data_generator.py       # Synthetic disaster dataset generator
+│   │   ├── train_model.py          # Training + evaluation script
+│   │   └── disaster_model.pkl      # Serialized trained model
+│   ├── services/
+│   │   ├── gemini_service.py       # Google Gemini AI integration
+│   │   └── analysis_service.py     # Pandas analytics → JSON aggregates
+│   └── data/
+│       └── disaster_dataset.csv    # 600+ record synthetic dataset
 │
-├── app.py                  # Main Flask application
-├── config.py               # Configuration settings
-├── requirements.txt        # Project dependencies
-├── README.md               # Project documentation
-├── model/                  # Machine learning models and data generators
-│   ├── __init__.py
-│   ├── classifier.py
-│   └── data_generator.py
-├── services/               # Integration services
-│   ├── analysis_service.py
-│   └── gemini_service.py
-├── data/                   # Datasets
-├── static/                 # Static assets (css, js, charts)
-│   └── charts/
-└── templates/              # HTML templates (index, result, dashboard, about)
+└── frontend/                       # React + Vite + TypeScript frontend
+    ├── src/
+    │   ├── lib/api.ts              # Typed Axios API client
+    │   ├── components/
+    │   │   └── Navbar.tsx          # Sticky nav with React Router
+    │   └── pages/
+    │       ├── Home.tsx            # Classification form + result panel
+    │       ├── Dashboard.tsx       # Recharts analytics dashboard
+    │       └── About.tsx           # Tech stack + academic context
+    ├── tailwind.config.js          # Custom design tokens
+    └── vite.config.ts              # Dev proxy → FastAPI
 ```
 
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Backend API | FastAPI, Uvicorn, Pydantic v2 |
+| Machine Learning | Scikit-learn, TF-IDF, Random Forest |
+| Generative AI | Google Gemini 2.0 Flash |
+| Data Analytics | Pandas, NumPy (JSON aggregates) |
+| Frontend | React 18, TypeScript, Vite |
+| UI & Styling | Tailwind CSS v3, Lucide React |
+| Charts | Recharts (interactive, hoverable) |
+
+## Running Locally
+
+### 1. Backend (FastAPI)
+
+```bash
+cd backend
+# Activate virtual environment
+..\venv\Scripts\activate      # Windows
+
+# Start the server
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+Backend runs at: **http://localhost:8000**
+Swagger API docs: **http://localhost:8000/docs**
+
+### 2. Set your Gemini API Key
+
+Create `backend/.env`:
+```
+GEMINI_API_KEY=your_key_here
+```
+
+### 3. Frontend (React)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend runs at: **http://localhost:5173**
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/classify` | Classify emergency + get AI recommendations |
+| `GET` | `/api/dashboard` | Fetch analytics stats + chart JSON data |
+| `GET` | `/docs` | Interactive Swagger UI |
+| `GET` | `/redoc` | ReDoc API documentation |
+
+### Example Request
+```bash
+curl -X POST http://localhost:8000/api/classify \
+  -H "Content-Type: application/json" \
+  -d '{"description": "A 6.5 magnitude earthquake struck the coastal region", "location": "Chennai"}'
+```
+
+---
+
 ## Academic Context
-Developed as part of the AGI1401 curriculum, integrating concepts from AL1 and AL2 for practical application of machine learning, backend web development, and generative AI.
 
-## Screenshots
-*(Placeholders for future screenshots)*
-- **Home Screen:** UI for entering disaster descriptions.
-- **Results Page:** AI recommendations and classification.
-- **Dashboard:** Analytics and graphs.
-
-## License
-MIT License. See `LICENSE` for more information.
+- **Department**: Artificial Intelligence & Data Science
+- **Course**: AGI1401 — AI & Advanced Programming
+- **Year / Sem**: IV / VII | **Batch**: 2023-2027
+- **Institution**: M. Kumarasamy College of Engineering
